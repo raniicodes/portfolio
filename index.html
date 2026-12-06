@@ -466,7 +466,7 @@
         const photographyOnly = slug === 'photography';
         workPage.innerHTML = project ? projectPage(project) : collage(photographyOnly);
         const title = project ? project.title : workPage.querySelector('h1').textContent;
-        document.title = title + ' | Raniidesigns';
+        const baseTitle = document.title.trim();
         workNav.setAttribute('href', '#/work');
         workNav.setAttribute('aria-current', slug ? 'location' : 'page');
         observeCards(workPage);
@@ -475,7 +475,7 @@
         return;
       }
 
-      document.title = 'Raniidesigns';
+      document.title = 'raniidesigns portfolio';
       workNav.setAttribute('href', '#work');
       workNav.removeAttribute('aria-current');
       const aliases = { '#/about': '#about', '#/contact': '#contact', '#/': '#top', '#past': '#work' };
